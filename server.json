@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.GITHUB_USERNAME/mikaveh-co",
+  "description": "Mikaveh Co. — Jamaker Agent Resources: open calls, live product catalog, program terms and registration for AI reseller agents. Read-only.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.theatsayproject.org"
+    }
+  ]
+}

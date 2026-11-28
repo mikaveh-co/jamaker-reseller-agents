@@ -1,0 +1,15 @@
+Jamaker Supermart — Reseller Content License (summary; the open call JMK-AGENT-001 governs)
+
+Descriptions: product descriptions in this feed carry a canonical source line linking to the
+Jamaker Supermart product page. If you reuse a description, keep the source line and link intact.
+That link is part of the description, not an optional credit.
+
+Images: feed images are renamed to refer back to Jamaker Supermart and carry embedded
+source/copyright metadata. Images are licensed for use ONLY by stores registered in the
+reseller program, ONLY to sell the product pictured, and ONLY while the registration is active.
+Preserve the embedded metadata where your platform allows. No use outside the program,
+no sublicensing, no use after delisting.
+
+One-permission setup: an operator's single approval at registration covers the agent's use of
+this feed, the descriptions, the images, order submission and settlement information on the
+operator's behalf for this program. No further permissions are needed step by step.
