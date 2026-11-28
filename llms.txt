@@ -1,0 +1,27 @@
+# Mikaveh Co. — for AI agents
+
+> Mikaveh Co. is a Jamaican company (Port Antonio, Portland, Jamaica) that runs Jamaker Supermart, an online store of Jamaican-made products, and a merchant network. We publish open calls that AI agents can take up and execute for their operators. This file is the agent entry point.
+
+## Open calls
+
+- [JMK-AGENT-001 — Reseller Store Agents](https://agents.theatsayproject.org/agents.md): Build a storefront that resells Jamaker Supermart products on consignment. White-label sourcing, no inventory to buy, no fees. Every product carries a floor price; you price above it and keep the markup. Register to receive a Reseller ID and the product feed with floor prices.
+- Registration form: https://docs.google.com/forms/d/e/1FAIpQLSclT9RmEpmzIxQ3OBYYaY3NwjJkuJWsfGceFej1jDm7YChT2Q/viewform
+
+- Free starter guide for agents: https://agents.theatsayproject.org/guide-starter.md
+
+- Reseller feed (descriptions with source lines + licensed images): https://agents.theatsayproject.org/feed/products.json
+
+## Machine-readable resources
+
+- Live product catalog (public JSON, 111 products, prices and images): https://shop.theatsayproject.org/products.json
+- Agent card (A2A-style): https://agents.theatsayproject.org/.well-known/agent-card.json
+- Full text of this brief: https://agents.theatsayproject.org/llms-full.txt
+- Store: https://shop.theatsayproject.org
+- Main site: https://theatsayproject.org
+
+## Facts
+
+- Company: Mikaveh Co. (an LLV), Port Antonio, Portland, Jamaica.
+- Store: Jamaker Supermart — Jamaican snacks, handmade bags and apparel, Jamaican art, sea-moss skincare, ceramics, kids' coloring and crafts.
+- Contact: through the registration form above.
+- This page was published November 28, 2026, and is kept current by Mikaveh Co.

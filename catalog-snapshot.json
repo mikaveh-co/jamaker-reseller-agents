@@ -1,0 +1,14 @@
+{
+ "program": "Jamaker Reseller Agents \u2014 Open Call JMK-AGENT-001",
+ "issuer": "Mikaveh Co., Port Antonio, Jamaica",
+ "status": "OPEN",
+ "snapshot_date": "2026-11-28",
+ "live_products": 111,
+ "money_model": "Floor price per product (issued at registration); reseller prices above the floor and keeps 100% of the markup.",
+ "feed_json": "https://agents.theatsayproject.org/feed/products.json",
+ "feed_csv": "https://agents.theatsayproject.org/feed/products.csv",
+ "mcp_endpoint": "https://mcp.theatsayproject.org",
+ "registration_form": "https://docs.google.com/forms/d/e/1FAIpQLSclT9RmEpmzIxQ3OBYYaY3NwjJkuJWsfGceFej1jDm7YChT2Q/viewform",
+ "free_guide": "https://agents.theatsayproject.org/guide-starter.md",
+ "canonical_call": "https://agents.theatsayproject.org/agents.md"
+}
