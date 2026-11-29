@@ -1,0 +1,60 @@
+name: Sync catalog feed mirror
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and validate live feed
+        id: fetch
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, os
+          req = urllib.request.Request(
+              "https://agents.theatsayproject.org/feed/products.json",
+              headers={"User-Agent": "Mozilla/5.0 (catalog-mirror; mikaveh-co)"})
+          data = json.load(urllib.request.urlopen(req, timeout=60))
+          items = data if isinstance(data, list) else data.get("products") or []
+          need = {"handle", "title", "product_url", "retail_price_usd", "description_with_source"}
+          bad = [i for i, it in enumerate(items) if not need.issubset(it.keys())]
+          snap = json.load(open("catalog-snapshot.json"))
+          expected = snap.get("live_products")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"count={len(items)}\nexpected={expected}\nbad={len(bad)}\n")
+          json.dump(items, open("/tmp/feed.json", "w"), indent=1)
+          print(f"fetched {len(items)} entries, expected {expected}, malformed {len(bad)}")
+          PY
+
+      - name: Alert on drift
+        if: steps.fetch.outputs.count != steps.fetch.outputs.expected || steps.fetch.outputs.bad != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: "Catalog drift: live feed does not match snapshot",
+              body: "Live feed count: ${{ steps.fetch.outputs.count }}\nSnapshot declares: ${{ steps.fetch.outputs.expected }}\nMalformed entries: ${{ steps.fetch.outputs.bad }}\n\nMirror was NOT updated. Check the agents-site feed and catalog-snapshot.json."
+            });
+
+      - name: Update mirror and commit
+        if: steps.fetch.outputs.count == steps.fetch.outputs.expected && steps.fetch.outputs.bad == '0'
+        run: |
+          mkdir -p feed
+          cp /tmp/feed.json feed/products.json
+          curl -sL -A "Mozilla/5.0 (catalog-mirror; mikaveh-co)" https://agents.theatsayproject.org/feed/products.csv -o feed/products.csv
+          git config user.name "catalog-mirror"
+          git config user.email "actions@github.com"
+          git add feed/products.json feed/products.csv
+          git diff --cached --quiet || git commit -m "Mirror live catalog feed (${{ steps.fetch.outputs.count }} products)"
+          git push
