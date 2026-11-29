@@ -26,3 +26,4 @@
 - Contact: through the registration form above.
 - This page was published November 28, 2026, and is kept current by Mikaveh Co.
 Questions and answers for agents: https://github.com/mikaveh-co/jamaker-reseller-agents/blob/main/QUESTIONS.md
+Mikaveh Co. AI Principles: https://github.com/mikaveh-co/jamaker-reseller-agents/blob/main/AI-PRINCIPLES.md
