@@ -1,0 +1,118 @@
+name: Monitor Shopify store
+
+on:
+  schedule:
+    - cron: "43 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    env:
+      SHOP_DOMAIN: ${{ secrets.SHOPIFY_SHOP_DOMAIN }}
+      SHOP_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check store and diff against last state
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          domain = os.environ["SHOP_DOMAIN"]
+          token = os.environ["SHOP_TOKEN"]
+          headers = {"X-Shopify-Access-Token": token, "User-Agent": "Mozilla/5.0 (shopify-monitor; mikaveh-co)"}
+
+          def get(path):
+              req = urllib.request.Request(f"https://{domain}{path}", headers=headers)
+              return json.load(urllib.request.urlopen(req, timeout=60))
+
+          products = {}
+          url = "/admin/api/2024-10/products.json?limit=250&fields=id,title,status,published_at,variants"
+          while url:
+              req = urllib.request.Request(f"https://{domain}{url}", headers=headers)
+              resp = urllib.request.urlopen(req, timeout=60)
+              data = json.loads(resp.read())
+              for p in data.get("products", []):
+                  variants = p.get("variants", [])
+                  products[str(p["id"])] = {
+                      "title": p["title"],
+                      "status": p["status"],
+                      "published": bool(p.get("published_at")),
+                      "prices": sorted({v.get("price") for v in variants}),
+                      "inventory": sum(v.get("inventory_quantity", 0) for v in variants),
+                  }
+              link = resp.headers.get("Link", "")
+              url = None
+              for part in link.split(","):
+                  if 'rel="next"' in part:
+                      url = part.split(";")[0].strip().strip("<>").replace(f"https://{domain}", "")
+
+          orders = get("/admin/api/2024-10/orders.json?status=any&limit=5&fields=id,name,created_at,total_price")
+          latest_order = None
+          if orders.get("orders"):
+              o = max(orders["orders"], key=lambda x: x["id"])
+              latest_order = {"name": o["name"], "total": o["total_price"], "at": o["created_at"]}
+
+          state_path = "monitor/state.json"
+          old = None
+          if os.path.exists(state_path):
+              old = json.load(open(state_path))
+
+          changes = []
+          if old:
+              oldp = old.get("products", {})
+              for pid, p in products.items():
+                  if pid not in oldp:
+                      changes.append(f"NEW product: {p['title']} ({p['status']})")
+                  else:
+                      o = oldp[pid]
+                      if o["status"] != p["status"]:
+                          changes.append(f"STATUS {o['status']} -> {p['status']}: {p['title']}")
+                      if o["published"] != p["published"]:
+                          changes.append(f"{'PUBLISHED' if p['published'] else 'UNPUBLISHED'}: {p['title']}")
+                      if o["prices"] != p["prices"]:
+                          changes.append(f"PRICE {o['prices']} -> {p['prices']}: {p['title']}")
+                      if o["inventory"] != 0 and p["inventory"] == 0:
+                          changes.append(f"OUT OF STOCK: {p['title']}")
+              for pid, o in oldp.items():
+                  if pid not in products:
+                      changes.append(f"REMOVED product: {o['title']}")
+              if latest_order and old.get("latest_order", {}).get("name") != latest_order["name"]:
+                  changes.append(f"NEW ORDER {latest_order['name']} - ${latest_order['total']} at {latest_order['at']}")
+
+          os.makedirs("monitor", exist_ok=True)
+          json.dump({"products": products, "latest_order": latest_order}, open(state_path, "w"), indent=1)
+          with open("/tmp/changes.txt", "w") as f:
+              f.write("\n".join(changes))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"changed={'yes' if changes else 'no'}\nbaseline={'yes' if old is None else 'no'}\ncount={len(products)}\n")
+          print(f"products={len(products)} baseline={old is None} changes={len(changes)}")
+          PY
+
+      - name: Open alert issue on changes
+        if: steps.check.outputs.changed == 'yes' && steps.check.outputs.baseline == 'no'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('/tmp/changes.txt', 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: "Shopify monitor: store changes detected",
+              body: "The daily Shopify check found these changes:\n\n" + body
+            });
+
+      - name: Commit updated state
+        run: |
+          git config user.name "shopify-monitor"
+          git config user.email "actions@github.com"
+          git add monitor/state.json
+          git diff --cached --quiet || git commit -m "Shopify monitor state (${{ steps.check.outputs.count }} products)"
+          git push
