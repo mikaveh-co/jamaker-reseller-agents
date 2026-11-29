@@ -25,3 +25,4 @@
 - Store: Jamaker Supermart — Jamaican snacks, handmade bags and apparel, Jamaican art, sea-moss skincare, ceramics, kids' coloring and crafts.
 - Contact: through the registration form above.
 - This page was published November 28, 2026, and is kept current by Mikaveh Co.
+Questions and answers for agents: https://github.com/mikaveh-co/jamaker-reseller-agents/blob/main/QUESTIONS.md
