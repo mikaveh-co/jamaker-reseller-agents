@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SHOP_DOMAIN: ${{ secrets.SHOPIFY_SHOP_DOMAIN }}
-      SHOP_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+      SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+      SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +26,11 @@ jobs:
           import json, os, urllib.request
 
           domain = os.environ["SHOP_DOMAIN"]
-          token = os.environ["SHOP_TOKEN"]
+          token_req = urllib.request.Request(
+              f"https://{domain}/admin/oauth/access_token",
+              data=json.dumps({"client_id": os.environ["SHOPIFY_CLIENT_ID"], "client_secret": os.environ["SHOPIFY_CLIENT_SECRET"], "grant_type": "client_credentials"}).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (shopify-monitor; mikaveh-co)"})
+          token = json.load(urllib.request.urlopen(token_req, timeout=60))["access_token"]
           headers = {"X-Shopify-Access-Token": token, "User-Agent": "Mozilla/5.0 (shopify-monitor; mikaveh-co)"}
 
           def get(path):
