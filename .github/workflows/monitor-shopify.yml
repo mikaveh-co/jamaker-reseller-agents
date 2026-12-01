@@ -38,19 +38,30 @@ jobs:
               return json.load(urllib.request.urlopen(req, timeout=60))
 
           products = {}
-          url = "/admin/api/2024-10/products.json?limit=250&fields=id,title,status,published_at,variants"
+          url = "/admin/api/2024-10/products.json?limit=250&fields=id,title,status,published_at,variants,images,body_html"
           while url:
               req = urllib.request.Request(f"https://{domain}{url}", headers=headers)
               resp = urllib.request.urlopen(req, timeout=60)
               data = json.loads(resp.read())
               for p in data.get("products", []):
                   variants = p.get("variants", [])
+                  gaps = []
+                  if p["status"] == "active":
+                      if not p.get("images"):
+                          gaps.append("no image")
+                      if not (p.get("body_html") or "").strip():
+                          gaps.append("no description")
+                      if any(v.get("price") in (None, "") for v in variants):
+                          gaps.append("a variant has no price")
+                      if any(v.get("price") == "0.00" for v in variants):
+                          gaps.append("a variant is priced at 0.00")
                   products[str(p["id"])] = {
                       "title": p["title"],
                       "status": p["status"],
                       "published": bool(p.get("published_at")),
                       "prices": sorted({v.get("price") for v in variants}),
                       "inventory": sum(v.get("inventory_quantity", 0) for v in variants),
+                      "gaps": sorted(gaps),
                   }
               link = resp.headers.get("Link", "")
               url = None
@@ -75,6 +86,8 @@ jobs:
               for pid, p in products.items():
                   if pid not in oldp:
                       changes.append(f"NEW product: {p['title']} ({p['status']})")
+                      for g in p.get("gaps", []):
+                          changes.append(f"DATA GAP ({g}): {p['title']}")
                   else:
                       o = oldp[pid]
                       if o["status"] != p["status"]:
@@ -85,6 +98,12 @@ jobs:
                           changes.append(f"PRICE {o['prices']} -> {p['prices']}: {p['title']}")
                       if o["inventory"] != 0 and p["inventory"] == 0:
                           changes.append(f"OUT OF STOCK: {p['title']}")
+                      for g in p.get("gaps", []):
+                          if g not in o.get("gaps", []):
+                              changes.append(f"DATA GAP ({g}): {p['title']}")
+                      for g in o.get("gaps", []):
+                          if g not in p.get("gaps", []):
+                              changes.append(f"DATA GAP FIXED ({g}): {p['title']}")
               for pid, o in oldp.items():
                   if pid not in products:
                       changes.append(f"REMOVED product: {o['title']}")
