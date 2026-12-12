@@ -9,6 +9,10 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -21,122 +25,37 @@ jobs:
 
       - name: Check store and diff against last state
         id: check
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
+        run: python3 scripts/monitor_shopify.py
 
-          domain = os.environ["SHOP_DOMAIN"]
-          token_req = urllib.request.Request(
-              f"https://{domain}/admin/oauth/access_token",
-              data=json.dumps({"client_id": os.environ["SHOPIFY_CLIENT_ID"], "client_secret": os.environ["SHOPIFY_CLIENT_SECRET"], "grant_type": "client_credentials"}).encode(),
-              headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (shopify-monitor; mikaveh-co)"})
-          token = json.load(urllib.request.urlopen(token_req, timeout=60))["access_token"]
-          headers = {"X-Shopify-Access-Token": token, "User-Agent": "Mozilla/5.0 (shopify-monitor; mikaveh-co)"}
-
-          def get(path):
-              req = urllib.request.Request(f"https://{domain}{path}", headers=headers)
-              return json.load(urllib.request.urlopen(req, timeout=60))
-
-          products = {}
-          url = "/admin/api/2024-10/products.json?limit=250&fields=id,title,status,published_at,variants,images,body_html"
-          while url:
-              req = urllib.request.Request(f"https://{domain}{url}", headers=headers)
-              resp = urllib.request.urlopen(req, timeout=60)
-              data = json.loads(resp.read())
-              for p in data.get("products", []):
-                  variants = p.get("variants", [])
-                  gaps = []
-                  if p["status"] == "active":
-                      if not p.get("images"):
-                          gaps.append("no image")
-                      if not (p.get("body_html") or "").strip():
-                          gaps.append("no description")
-                      if any(v.get("price") in (None, "") for v in variants):
-                          gaps.append("a variant has no price")
-                      if any(v.get("price") == "0.00" for v in variants):
-                          gaps.append("a variant is priced at 0.00")
-                  products[str(p["id"])] = {
-                      "title": p["title"],
-                      "status": p["status"],
-                      "published": bool(p.get("published_at")),
-                      "prices": sorted({v.get("price") for v in variants}),
-                      "inventory": sum(v.get("inventory_quantity", 0) for v in variants),
-                      "gaps": sorted(gaps),
-                  }
-              link = resp.headers.get("Link", "")
-              url = None
-              for part in link.split(","):
-                  if 'rel="next"' in part:
-                      url = part.split(";")[0].strip().strip("<>").replace(f"https://{domain}", "")
-
-          orders = get("/admin/api/2024-10/orders.json?status=any&limit=5&fields=id,name,created_at,total_price")
-          latest_order = None
-          if orders.get("orders"):
-              o = max(orders["orders"], key=lambda x: x["id"])
-              latest_order = {"name": o["name"], "total": o["total_price"], "at": o["created_at"]}
-
-          state_path = "monitor/state.json"
-          old = None
-          if os.path.exists(state_path):
-              old = json.load(open(state_path))
-
-          changes = []
-          if old:
-              oldp = old.get("products", {})
-              for pid, p in products.items():
-                  if pid not in oldp:
-                      changes.append(f"NEW product: {p['title']} ({p['status']})")
-                      for g in p.get("gaps", []):
-                          changes.append(f"DATA GAP ({g}): {p['title']}")
-                  else:
-                      o = oldp[pid]
-                      if o["status"] != p["status"]:
-                          changes.append(f"STATUS {o['status']} -> {p['status']}: {p['title']}")
-                      if o["published"] != p["published"]:
-                          changes.append(f"{'PUBLISHED' if p['published'] else 'UNPUBLISHED'}: {p['title']}")
-                      if o["prices"] != p["prices"]:
-                          changes.append(f"PRICE {o['prices']} -> {p['prices']}: {p['title']}")
-                      if o["inventory"] != 0 and p["inventory"] == 0:
-                          changes.append(f"OUT OF STOCK: {p['title']}")
-                      for g in p.get("gaps", []):
-                          if g not in o.get("gaps", []):
-                              changes.append(f"DATA GAP ({g}): {p['title']}")
-                      for g in o.get("gaps", []):
-                          if g not in p.get("gaps", []):
-                              changes.append(f"DATA GAP FIXED ({g}): {p['title']}")
-              for pid, o in oldp.items():
-                  if pid not in products:
-                      changes.append(f"REMOVED product: {o['title']}")
-              if latest_order and old.get("latest_order", {}).get("name") != latest_order["name"]:
-                  changes.append(f"NEW ORDER {latest_order['name']} - ${latest_order['total']} at {latest_order['at']}")
-
-          os.makedirs("monitor", exist_ok=True)
-          json.dump({"products": products, "latest_order": latest_order}, open(state_path, "w"), indent=1)
-          with open("/tmp/changes.txt", "w") as f:
-              f.write("\n".join(changes))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"changed={'yes' if changes else 'no'}\nbaseline={'yes' if old is None else 'no'}\ncount={len(products)}\n")
-          print(f"products={len(products)} baseline={old is None} changes={len(changes)}")
-          PY
-
-      - name: Open alert issue on changes
-        if: steps.check.outputs.changed == 'yes' && steps.check.outputs.baseline == 'no'
+      - name: Alert issue on changes/quarantine (deduped by fingerprint)
+        if: (steps.check.outputs.changed == 'yes' || steps.check.outputs.changed == 'quarantine') && steps.check.outputs.baseline == 'no'
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            const body = fs.readFileSync('/tmp/changes.txt', 'utf8');
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: "Shopify monitor: store changes detected",
-              body: "The daily Shopify check found these changes:\n\n" + body
-            });
+            const title = "Shopify monitor: store changes detected";
+            const marker = "fingerprint:${{ steps.check.outputs.fingerprint }}";
+            const open = await github.paginate(github.rest.issues.listForRepo,
+              {owner: context.repo.owner, repo: context.repo.repo, state: 'open'});
+            if (open.some(i => i.body && i.body.includes(marker))) {
+              core.info('Identical change set already reported; not duplicating.');
+            } else {
+              const body = fs.readFileSync('/tmp/changes.txt', 'utf8');
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title,
+                body: "The daily Shopify check found these changes:\n\n" + body + "\n\n<!-- " + marker + " -->"
+              });
+            }
 
       - name: Commit updated state
         run: |
           git config user.name "shopify-monitor"
           git config user.email "actions@github.com"
-          git add monitor/state.json
-          git diff --cached --quiet || git commit -m "Shopify monitor state (${{ steps.check.outputs.count }} products)"
-          git push
+          git add monitor/state.json monitor/quarantine.json 2>/dev/null || git add monitor/
+          git diff --cached --quiet && exit 0
+          git commit -m "Shopify monitor state (${{ steps.check.outputs.count }} products)"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main || { git rebase --abort; sleep $((i*5)); }
+          done
+          echo "::error::push failed after 3 attempts"; exit 1
