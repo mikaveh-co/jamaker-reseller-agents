@@ -1,0 +1,14 @@
+{
+ "count": 111,
+ "expected": 111,
+ "quarantined": [
+  {
+   "index": null,
+   "handle": null,
+   "reasons": [
+    "products.csv has no handle header (error page?)"
+   ]
+  }
+ ],
+ "valid_count": 111
+}
