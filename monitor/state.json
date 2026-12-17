@@ -2,8 +2,8 @@
  "products": {
   "15484652224564": {
    "title": "'Jamaica Logo' Classic Canvas Tote Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "20.00"
    ],
@@ -12,8 +12,8 @@
   },
   "15484651962420": {
    "title": "40oz Sublimation Tumbler",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -22,8 +22,8 @@
   },
   "15484652126260": {
    "title": "Adult 'Jamaica One Love' Printed Hoodie",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "49.00"
    ],
@@ -32,8 +32,8 @@
   },
   "15484652027956": {
    "title": "Adult 'Jamaica' Printed Hoodie",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "49.00"
    ],
@@ -52,8 +52,8 @@
   },
   "15484652585012": {
    "title": "Ambesa Sling Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "98.00"
    ],
@@ -62,8 +62,8 @@
   },
   "15484982526004": {
    "title": "Banana Chips (3 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -72,8 +72,8 @@
   },
   "15484993011764": {
    "title": "Banana Chips \u2014 Original with Sea Salt (15 \u00d7 30g Case)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "12.00"
    ],
@@ -82,8 +82,8 @@
   },
   "15485003202612": {
    "title": "Blue Mountain Coffee Chocolate Bar",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "16.00"
    ],
@@ -92,8 +92,8 @@
   },
   "15484746072116": {
    "title": "ButterFly \u2014 Giclee Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -102,8 +102,8 @@
   },
   "15484780118068": {
    "title": "Carried by the Current \u2014 Original Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "787.00"
    ],
@@ -112,8 +112,8 @@
   },
   "15484984459316": {
    "title": "Cheese Balls (6 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -122,8 +122,8 @@
   },
   "15484984000564": {
    "title": "Cheese Trix (5 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -132,8 +132,8 @@
   },
   "15484746661940": {
    "title": "Christmas Gift Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "23.00"
    ],
@@ -142,8 +142,8 @@
   },
   "15484985671732": {
    "title": "Coconut Drops (2 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -152,8 +152,8 @@
   },
   "15484998844468": {
    "title": "Coffee Rum Cake \u2014 32 oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "69.00"
    ],
@@ -162,8 +162,8 @@
   },
   "15484995993652": {
    "title": "Coffee Rum Cake \u2014 4 oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "17.00"
    ],
@@ -172,8 +172,8 @@
   },
   "15485126770740": {
    "title": "Color-Me Tee \u2014 Page 01",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -182,8 +182,8 @@
   },
   "15485124902964": {
    "title": "Color-Me Tee \u2014 Page 03",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -192,8 +192,8 @@
   },
   "15485124247604": {
    "title": "Color-Me Tee \u2014 Page 05",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -202,8 +202,8 @@
   },
   "15485123100724": {
    "title": "Color-Me Tee \u2014 Page 07",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -212,8 +212,8 @@
   },
   "15485121495092": {
    "title": "Color-Me Tee \u2014 Page 09",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -222,8 +222,8 @@
   },
   "15485120118836": {
    "title": "Color-Me Tee \u2014 Page 11",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -232,8 +232,8 @@
   },
   "15485118939188": {
    "title": "Color-Me Tee \u2014 Page 13",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -242,8 +242,8 @@
   },
   "15485117464628": {
    "title": "Color-Me Tee \u2014 Page 15",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "24.99"
    ],
@@ -522,8 +522,8 @@
   },
   "15484780216372": {
    "title": "Coronation Market Set (3 Pieces)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "200.00"
    ],
@@ -532,8 +532,8 @@
   },
   "15484985311284": {
    "title": "Cream Crackers (2 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -542,8 +542,8 @@
   },
   "15484745646132": {
    "title": "Cuddly Todi \u2014 Art Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "98.00"
    ],
@@ -552,8 +552,8 @@
   },
   "15484780445748": {
    "title": "Cup and Saucer Tea Set (1 Piece)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "22.00"
    ],
@@ -562,8 +562,8 @@
   },
   "15484779561012": {
    "title": "Disappearing 2 \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "1950.00"
    ],
@@ -572,8 +572,8 @@
   },
   "15484746399796": {
    "title": "Domino Distraction \u2014 Giclee Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -582,8 +582,8 @@
   },
   "15485581688884": {
    "title": "Fabric Marker Set \u2014 12 Colors",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "19.00"
    ],
@@ -592,8 +592,8 @@
   },
   "15484653305908": {
    "title": "Framed Art Print \u2014 Land We Love",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "36.00"
    ],
@@ -602,8 +602,8 @@
   },
   "15484746793012": {
    "title": "Fresh Drop Tote",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "23.00"
    ],
@@ -612,58 +612,68 @@
   },
   "15486465835060": {
    "title": "Hand-Stitched Journal \u2014 Medium \u2014 Maestro's Designs #1",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "41.00"
    ],
    "inventory": 0,
-   "gaps": []
+   "gaps": [
+    "no image"
+   ]
   },
   "15486465933364": {
    "title": "Hand-Stitched Journal \u2014 Medium \u2014 Maestro's Designs #2",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "41.00"
    ],
    "inventory": 0,
-   "gaps": []
+   "gaps": [
+    "no image"
+   ]
   },
   "15486466129972": {
    "title": "Hand-Stitched Journal \u2014 Small \u2014 Maestro's Designs #1",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "33.00"
    ],
    "inventory": 0,
-   "gaps": []
+   "gaps": [
+    "no image"
+   ]
   },
   "15486466261044": {
    "title": "Hand-Stitched Journal \u2014 Small \u2014 Maestro's Designs #2",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "33.00"
    ],
    "inventory": 0,
-   "gaps": []
+   "gaps": [
+    "no image"
+   ]
   },
   "15486466523188": {
    "title": "Hand-Stitched Journal \u2014 Small \u2014 Maestro's Designs #3",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "33.00"
    ],
    "inventory": 0,
-   "gaps": []
+   "gaps": [
+    "no image"
+   ]
   },
   "15484746006580": {
    "title": "Hands \u2014 Giclee Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -672,8 +682,8 @@
   },
   "15484779724852": {
    "title": "Hidden 2 \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "780.00"
    ],
@@ -682,8 +692,8 @@
   },
   "15484745383988": {
    "title": "Jacobs Beach \u2014 Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "169.00"
    ],
@@ -692,8 +702,8 @@
   },
   "15485013917748": {
    "title": "Jamaker Mystery Snack Box \u2014 Monthly Preorder",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "53.00",
     "98.00"
@@ -703,8 +713,8 @@
   },
   "15484652912692": {
    "title": "KCD Jamaican Classic 2027 Diary",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "16.00"
    ],
@@ -713,8 +723,8 @@
   },
   "15484653010996": {
    "title": "KCD Jamaican Classic Journal",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -723,8 +733,8 @@
   },
   "15484652748852": {
    "title": "KCD Jamaican Folder Journal",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "18.00"
    ],
@@ -733,8 +743,8 @@
   },
   "15484652847156": {
    "title": "KCD Jamaican Note-Folio",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "18.00"
    ],
@@ -743,8 +753,8 @@
   },
   "15484651798580": {
    "title": "Kids Sublimation Tumbler 12oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "32.00"
    ],
@@ -753,8 +763,8 @@
   },
   "15484745744436": {
    "title": "Kingston College \u2014 School Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "32.00"
    ],
@@ -763,8 +773,8 @@
   },
   "15484780281908": {
    "title": "Large Breadfruit Design Cup",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "43.00"
    ],
@@ -773,8 +783,8 @@
   },
   "15484779462708": {
    "title": "Letting Them All Go \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "2080.00"
    ],
@@ -783,8 +793,8 @@
   },
   "15484746498100": {
    "title": "Limited Edition Bible Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "32.00"
    ],
@@ -793,8 +803,8 @@
   },
   "15484779888692": {
    "title": "Living As One \u2014 Original Mixed Media Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "1560.00"
    ],
@@ -803,8 +813,8 @@
   },
   "15484745482292": {
    "title": "Main Street, Port Antonio \u2014 Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "169.00"
    ],
@@ -813,8 +823,8 @@
   },
   "15484746203188": {
    "title": "Mama Washday \u2014 Giclee Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -823,8 +833,8 @@
   },
   "15484652355636": {
    "title": "Men's 'Reggae Roots' Printed Cotton T-shirt",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "23.00"
    ],
@@ -833,8 +843,8 @@
   },
   "15484652290100": {
    "title": "Men's 'Yaadie Thumbprint' Printed Cotton T-shirt",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "23.00"
    ],
@@ -843,8 +853,8 @@
   },
   "15484780380212": {
    "title": "Mini Vases (1 Piece)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "25.00"
    ],
@@ -863,8 +873,8 @@
   },
   "15484746334260": {
    "title": "Morning Catch \u2014 Giclee Canvas Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "65.00"
    ],
@@ -873,8 +883,8 @@
   },
   "15484653174836": {
    "title": "Mounted Art Print \u2014 Land We Love",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "21.00"
    ],
@@ -883,8 +893,8 @@
   },
   "15484982722612": {
    "title": "Onion Bits (3 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -893,8 +903,8 @@
   },
   "15484778905652": {
    "title": "Organic Dried Sea Moss \u2014 1 lb",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "49.00"
    ],
@@ -903,8 +913,8 @@
   },
   "15484778872884": {
    "title": "Organic Dried Sea Moss \u2014 3 oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "14.00"
    ],
@@ -913,8 +923,8 @@
   },
   "15484779823156": {
    "title": "Papaya and Lime \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "299.00"
    ],
@@ -923,8 +933,8 @@
   },
   "15484986359860": {
    "title": "Police Button (2 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -933,8 +943,8 @@
   },
   "15484779135028": {
    "title": "Pure Sea Moss Soap",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "10.00"
    ],
@@ -943,8 +953,8 @@
   },
   "15484745547828": {
    "title": "Reggae Girl \u2014 Art Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "143.00"
    ],
@@ -953,8 +963,8 @@
   },
   "15484779266100": {
    "title": "Sea Moss & Rose Face Moisturizer",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "10.00"
    ],
@@ -963,8 +973,8 @@
   },
   "15484779069492": {
    "title": "Sea Moss Body Oil",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "18.00"
    ],
@@ -973,8 +983,8 @@
   },
   "15484779003956": {
    "title": "Sea Moss Gummies (60 ct)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "29.00"
    ],
@@ -983,8 +993,8 @@
   },
   "15484779954228": {
    "title": "She Carries the Song \u2014 Original Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "1180.00"
    ],
@@ -993,8 +1003,8 @@
   },
   "15484778709044": {
    "title": "Soap Starter Box \u2014 Acne / Oily Skin (13 Bars)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "55.00"
    ],
@@ -1003,8 +1013,8 @@
   },
   "15484778643508": {
    "title": "Soap Starter Box \u2014 Pure Niceness (13 Bars)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "55.00"
    ],
@@ -1013,8 +1023,8 @@
   },
   "15484778774580": {
    "title": "Soap Starter Box \u2014 Sensitive / Dry Skin (13 Bars)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "55.00"
    ],
@@ -1023,8 +1033,8 @@
   },
   "15485010673716": {
    "title": "Sorrel White Chocolate Bar",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "18.00"
    ],
@@ -1033,8 +1043,8 @@
   },
   "15484988981300": {
    "title": "Spice Bun (3 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -1043,8 +1053,8 @@
   },
   "15484651864116": {
    "title": "Sport Water Bottle 20oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "40.00"
    ],
@@ -1053,8 +1063,8 @@
   },
   "15485006053428": {
    "title": "St Thomas 71% Chocolate Bar",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "16.00"
    ],
@@ -1063,8 +1073,8 @@
   },
   "15484653076532": {
    "title": "Statement Canvas Print 16\u00d720 \u2014 Land We Love",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "229.00"
    ],
@@ -1073,8 +1083,8 @@
   },
   "15484779397172": {
    "title": "Street Market, St. James Street \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "3900.00"
    ],
@@ -1083,8 +1093,8 @@
   },
   "15484746596404": {
    "title": "Suede Bible Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "32.00"
    ],
@@ -1093,8 +1103,8 @@
   },
   "15484745908276": {
    "title": "Sunday Best \u2014 Art Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "124.00"
    ],
@@ -1103,8 +1113,8 @@
   },
   "15484986064948": {
    "title": "Tamarind Ball (2 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "12.00"
    ],
@@ -1113,8 +1123,8 @@
   },
   "15484780052532": {
    "title": "The Bus to Linstead \u2014 Original Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "814.00"
    ],
@@ -1123,8 +1133,8 @@
   },
   "15484983148596": {
    "title": "Tigaz Cheese Snack (6 Pack)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "13.00"
    ],
@@ -1133,8 +1143,8 @@
   },
   "15484651700276": {
    "title": "Tumbler 12oz + Handle",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "40.00"
    ],
@@ -1143,8 +1153,8 @@
   },
   "15484779233332": {
    "title": "Turmeric & Sea Moss Soap",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "10.00"
    ],
@@ -1153,8 +1163,8 @@
   },
   "15484779331636": {
    "title": "Turmeric Sea Moss Body Scrub \u2014 4 oz",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "12.00"
    ],
@@ -1163,8 +1173,8 @@
   },
   "15484652519476": {
    "title": "Warrior Belt Bag",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "91.00"
    ],
@@ -1173,8 +1183,8 @@
   },
   "15484986818612": {
    "title": "Water Crackers (143g)",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "4.00"
    ],
@@ -1183,8 +1193,8 @@
   },
   "15484653568052": {
    "title": "Waterproof Circular Sticker Prints",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "14.00"
    ],
@@ -1193,8 +1203,8 @@
   },
   "15484653469748": {
    "title": "Waterproof Label Prints",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "10.00"
    ],
@@ -1203,8 +1213,8 @@
   },
   "15484653371444": {
    "title": "Waterproof Square Sticker Prints",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "8.00"
    ],
@@ -1213,8 +1223,8 @@
   },
   "15484745809972": {
    "title": "Yellow Yellow Orchid \u2014 Art Print",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "117.00"
    ],
@@ -1223,8 +1233,8 @@
   },
   "15484779626548": {
    "title": "Youth \u2014 Original Oil Painting",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "910.00"
    ],
@@ -1233,8 +1243,8 @@
   },
   "15484652683316": {
    "title": "Zion Backpack",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "169.00"
    ],
@@ -1243,8 +1253,8 @@
   },
   "15484652421172": {
    "title": "Zuri Tote Bag \u2014 Brown",
-   "status": "draft",
-   "published": false,
+   "status": "active",
+   "published": true,
    "prices": [
     "168.00"
    ],
